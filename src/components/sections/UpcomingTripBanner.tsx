@@ -1,7 +1,10 @@
 import React from "react";
-import { Calendar, MapPin, Users, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Calendar, Clock, Users, ArrowRight, Mountain } from "lucide-react";
 import styles from "./UpcomingTripBanner.module.css";
-import Madhmaheshwar from "../../assets/images/madhmaheshwar.jpg";
+import Kareri from "../../assets/images/treks/kareri-lake/1.jpeg";
+import BgMountain from "../../assets/images/common/mountain.jpg";
 
 interface TripDetails {
   id: string;
@@ -13,6 +16,7 @@ interface TripDetails {
   daysUntil: number;
   imageUrl: string;
   imageAlt: string;
+  slug: string;
 }
 
 interface UpcomingTripBannerProps {
@@ -21,15 +25,16 @@ interface UpcomingTripBannerProps {
 }
 
 const defaultTripDetails: TripDetails = {
-  id: "shri-madmaheshwar-temple",
-  destination: "Shri Madmaheshwar Temple",
-  location: "Uttarakhand, India",
-  dates: "August 15-18, 2025",
-  duration: "4 days",
-  spotsLeft: 8,
-  daysUntil: 16,
-  imageUrl: Madhmaheshwar,
-  imageAlt: "shri-madmaheshwar-temple",
+  id: "kareri-lake",
+  destination: "Kareri Lake",
+  location: "Kangra, Himachal Pradesh",
+  dates: "May 16–18, 2027",
+  duration: "3 days",
+  spotsLeft: 6,
+  daysUntil: 28,
+  imageUrl: Kareri,
+  imageAlt: "Kareri Lake trek",
+  slug: "kareri-lake",
 };
 
 const UpcomingTripBanner: React.FC<UpcomingTripBannerProps> = ({
@@ -38,53 +43,85 @@ const UpcomingTripBanner: React.FC<UpcomingTripBannerProps> = ({
 }) => {
   return (
     <section className={`${styles.banner} ${className || ""}`}>
+      <div
+        className={styles.bg}
+        style={{ backgroundImage: `url(${BgMountain})` }}
+      />
+      <div className={styles.overlay} />
+
       <div className={styles.container}>
-        <div className={styles.imageSection}>
+        <motion.div
+          className={styles.imageCard}
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          whileHover={{ y: -4 }}
+        >
           <img
             src={tripDetails.imageUrl}
             alt={tripDetails.imageAlt}
             className={styles.tripImage}
           />
-        </div>
+          <div className={styles.imageShade} />
+          <span className={styles.imageTag}>
+            <Mountain size={14} />
+            Featured departure
+          </span>
+        </motion.div>
 
-        <div className={styles.contentSection}>
-          <div className={styles.content}>
-            <div className={styles.tripInfo}>
-              <div className={styles.badge}>Next Adventure</div>
-              <h3 className={styles.destination}>{tripDetails.destination}</h3>
-              <p className={styles.location}>{tripDetails.location}</p>
-            </div>
+        <motion.div
+          className={styles.content}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.08 }}
+        >
+          <span className={styles.badge}>Next adventure</span>
+          <h3 className={styles.destination}>{tripDetails.destination}</h3>
+          <p className={styles.location}>{tripDetails.location}</p>
 
-            <div className={styles.details}>
-              <div className={styles.detail}>
-                <Calendar className={styles.icon} />
-                <span>{tripDetails.dates}</span>
-              </div>
-              <div className={styles.detail}>
-                <Users className={styles.icon} />
-                <span>{tripDetails.spotsLeft} spots left</span>
-              </div>
-              <div className={styles.detail}>
-                <MapPin className={styles.icon} />
-                <span>{tripDetails.duration}</span>
-              </div>
-            </div>
-
-            <button className={styles.joinButton}>
-              Join This Trek
-              <ArrowRight className={styles.buttonIcon} />
-            </button>
+          <div className={styles.details}>
+            <span className={styles.detail}>
+              <Calendar size={15} />
+              {tripDetails.dates}
+            </span>
+            <span className={styles.detail}>
+              <Users size={15} />
+              {tripDetails.spotsLeft} spots left
+            </span>
+            <span className={styles.detail}>
+              <Clock size={15} />
+              {tripDetails.duration}
+            </span>
           </div>
 
-          <div className={styles.countdown}>
-            <div className={styles.countdownItem}>
-              <span className={styles.countdownNumber}>
-                {tripDetails.daysUntil}
-              </span>
-              <span className={styles.countdownLabel}>Days</span>
-            </div>
+          <div className={styles.actions}>
+            <Link
+              to={`/treks/${tripDetails.slug}`}
+              className={styles.joinButton}
+            >
+              Join this trek
+              <ArrowRight size={16} />
+            </Link>
+            <Link to="/contact" className={styles.secondaryButton}>
+              Ask about dates
+            </Link>
           </div>
-        </div>
+        </motion.div>
+
+        <motion.div
+          className={styles.countdown}
+          initial={{ opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.14 }}
+        >
+          <span className={styles.countdownNumber}>
+            {tripDetails.daysUntil}
+          </span>
+          <span className={styles.countdownLabel}>Days to go</span>
+          <span className={styles.countdownHint}>Limited seats</span>
+        </motion.div>
       </div>
     </section>
   );

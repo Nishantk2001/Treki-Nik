@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./ContactBanner.module.css";
 
 const ContactBanner: React.FC = () => {
@@ -8,15 +9,16 @@ const ContactBanner: React.FC = () => {
         <div className={styles.container}>
           <div className={styles.content}>
             <h2 className={styles.heading}>
-              Plan Your Next Asia <br />
-              Escape with Treki Nik
+              Plan Your Next Himachal <br />
+              Trek with Treki Nik
             </h2>
             <p className={styles.description}>
-              Discover stunning beaches, vibrant cities, and peaceful retreats
-              across Asia. Reach out now and unlock special travel offers
-              curated just for you.
+              Tell us your dates and group size — we’ll match a trail, season
+              window, and packing list for your next mountain night.
             </p>
-            <button className={styles.contactButton}>LET’S TALK TRAVEL</button>
+            <Link to="/contact" className={styles.contactButton}>
+              LET’S TALK TRAVEL
+            </Link>
           </div>
         </div>
       </div>

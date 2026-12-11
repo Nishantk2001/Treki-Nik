@@ -1,7 +1,7 @@
 .contactBanner {
   position: relative;
   height: 500px;
-  background-image: url("../../assets/images/Mountain.jpg");
+  background-image: url("../../assets/images/common/mountain.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -64,6 +64,9 @@
   background: white;
   color: #1a1a1a;
   padding: 1rem 2.5rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
   border-radius: 50px;
   font-weight: 600;
   font-size: 0.875rem;

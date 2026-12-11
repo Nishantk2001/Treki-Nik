@@ -1,230 +1,285 @@
 .destinationsSection {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.backgroundImage {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: -2;
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.4) 100%
-  );
-  z-index: -1;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: "Poppins", sans-serif;
+  padding: 5rem 0 4.5rem;
 }
 
 .container {
-  max-width: 1400px;
   width: 100%;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 10;
-}
-
-.content {
+  max-width: none;
+  padding: 0 1.25rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4rem;
+  gap: 1.75rem;
+}
+
+.sectionIntro {
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .destinationCards {
   display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+  height: min(68vh, 560px);
 }
 
 .destinationCard {
   position: relative;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 2rem 3rem;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-  text-align: center;
-  min-width: 180px;
-  transform: scale(0.9);
-  opacity: 0.7;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  background: #151b26;
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.destinationCard:hover,
 .destinationCard.active {
-  background: rgba(0, 0, 0, 0.5);
-  border-color: rgba(255, 255, 255, 0.6);
-  transform: scale(1);
-  opacity: 1;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  flex: 3.6 1 0;
+  z-index: 2;
+}
+
+.cardLink {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.cardImage {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s ease;
+}
+
+.destinationCard.active .cardImage {
+  transform: scale(1.05);
+}
+
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 10%,
+    rgba(0, 0, 0, 0.3) 45%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+}
+
+.collapsedLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.4rem 0.7rem;
+  text-align: center;
+  transition: opacity 0.25s ease;
+}
+
+.destinationCard.active .collapsedLabel {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .visitLabel {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0.4rem;
 }
 
 .destinationName {
-  font-size: 1.8rem;
-  font-weight: 400;
   margin: 0;
-  letter-spacing: -0.01em;
-  color: white;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.25;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.expandedContent {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 1.8rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.3s ease 0.08s, transform 0.35s ease 0.08s;
+  pointer-events: none;
+  color: #ffffff;
+}
+
+.destinationCard.active .expandedContent {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.expandedTitle {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.metaRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.exploreCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.destinationCard.active:hover .exploreCta {
+  gap: 0.65rem;
 }
 
 .viewMoreContainer {
-  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
 .viewMoreButton {
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  color: white;
-  padding: 1rem 2.5rem;
-  border-radius: 50px;
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  color: #fff;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  backdrop-filter: blur(10px);
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
 .viewMoreButton:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: #0f766e;
+  border-color: #0f766e;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-.viewMoreButton:active {
-  transform: translateY(0);
-}
-
-/* Responsive Design */
-@media (max-width: 1200px) {
+@media (max-width: 980px) {
   .destinationCards {
-    gap: 1.5rem;
+    height: min(58vh, 460px);
   }
 
-  .destinationCard {
-    padding: 1.5rem 2.5rem;
-    min-width: 160px;
-  }
-
-  .destinationName {
-    font-size: 1.6rem;
+  .expandedContent {
+    padding: 1.2rem 1.3rem 1.4rem;
   }
 }
 
-@media (max-width: 968px) {
+@media (max-width: 760px) {
   .destinationsSection {
-    height: 80vh;
+    padding: 3.5rem 0 3rem;
   }
 
   .container {
-    padding: 0 1rem;
-  }
-
-  .content {
-    gap: 3rem;
-  }
-
-  .destinationCards {
-    gap: 1rem;
-  }
-
-  .destinationCard {
-    padding: 1.2rem 2rem;
-    min-width: 140px;
-  }
-
-  .destinationName {
-    font-size: 1.4rem;
-  }
-
-  .visitLabel {
-    font-size: 0.7rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .destinationsSection {
-    height: 70vh;
+    padding: 0 0.85rem;
   }
 
   .destinationCards {
     flex-direction: column;
-    gap: 1rem;
-    max-width: 300px;
+    height: auto;
   }
 
   .destinationCard {
+    flex: none;
     width: 100%;
-    padding: 1rem 1.5rem;
-    min-width: auto;
+    height: 92px;
+    transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  }
+
+  .destinationCard.active {
+    flex: none;
+    height: 280px;
   }
 
   .destinationName {
-    font-size: 1.3rem;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.1rem;
   }
 
-  .viewMoreButton {
-    padding: 0.8rem 2rem;
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .destinationsSection {
-    height: 60vh;
-  }
-
-  .content {
-    gap: 2rem;
-  }
-
-  .destinationCard {
-    padding: 0.8rem 1.2rem;
-  }
-
-  .destinationName {
-    font-size: 1.2rem;
-  }
-
-  .viewMoreButton {
-    padding: 0.7rem 1.5rem;
+  .collapsedLabel {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 1rem 1.1rem;
+    text-align: left;
   }
 }

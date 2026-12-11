@@ -1,19 +1,21 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import styles from "./Gallery.module.css";
-import RoseValley from "../../assets/images/RoseVally.jpeg";
-import TriundTrek from "../../assets/images/triund.jpg";
-import YullaKanda from "../../assets/images/yullakanda.jpg";
-import Kheergangatrek from "../../assets/images/kheerganga.jpg";
+import RoseValley from "../../assets/images/common/RoseVally.jpeg";
+import TriundTrek from "../../assets/images/treks/triund/legacy.jpg";
+import YullaKanda from "../../assets/images/treks/yulla-kanda/1.jpg";
+import Kheergangatrek from "../../assets/images/treks/kheerganga/1.jpg";
 
 const Gallery: React.FC = () => {
   const destinations = [
     {
       id: 1,
-      title: "Rose Valley",
-      location: "Uttarakhand",
+      title: "Prashar Lake",
+      location: "Mandi, Himachal",
       image: RoseValley,
       size: "large",
+      slug: "prashar-lake",
     },
     {
       id: 2,
@@ -21,6 +23,7 @@ const Gallery: React.FC = () => {
       location: "Dharamshala, Kangra",
       image: TriundTrek,
       size: "medium",
+      slug: "triund",
     },
     {
       id: 3,
@@ -28,6 +31,7 @@ const Gallery: React.FC = () => {
       location: "Kinnaur",
       image: YullaKanda,
       size: "medium",
+      slug: "yulla-kanda",
     },
     {
       id: 4,
@@ -35,6 +39,7 @@ const Gallery: React.FC = () => {
       location: "Kullu",
       image: Kheergangatrek,
       size: "wide",
+      slug: "kheerganga",
     },
   ];
 
@@ -43,8 +48,9 @@ const Gallery: React.FC = () => {
       <div className={styles.container}>
         <div className={styles.galleryGrid}>
           {destinations.map((destination) => (
-            <div
+            <Link
               key={destination.id}
+              to={`/treks/${destination.slug}`}
               className={`${styles.galleryItem} ${styles[destination.size]}`}
             >
               <div className={styles.imageWrapper}>
@@ -61,12 +67,12 @@ const Gallery: React.FC = () => {
                     <p className={styles.location}>{destination.location}</p>
                   </div>
 
-                  <button className={styles.exploreButton}>
+                  <span className={styles.exploreButton}>
                     <ArrowUpRight size={20} />
-                  </button>
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

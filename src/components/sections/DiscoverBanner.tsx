@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./DiscoverBanner.module.css";
 
 const DiscoverBanner: React.FC = () => {
@@ -23,7 +24,9 @@ const DiscoverBanner: React.FC = () => {
               one trail at a time.
             </p>
 
-            <button className={styles.learnMoreButton}>LEARN MORE</button>
+            <Link to="/about" className={styles.learnMoreButton}>
+              LEARN MORE
+            </Link>
           </div>
         </div>
       </div>

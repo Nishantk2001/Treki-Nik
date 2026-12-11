@@ -18,6 +18,13 @@
   height: 100%;
 }
 
+.galleryItem {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-height: 0;
+}
+
 /* Grid Item Sizes */
 .galleryItem.large {
   grid-column: span 6;

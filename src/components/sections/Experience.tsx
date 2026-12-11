@@ -1,7 +1,7 @@
 import React from "react";
 import { Shield, Home, Play, Wallet } from "lucide-react";
 import styles from "./Experience.module.css";
-import ExperienceImg from "../../assets/images/Holiday.jpg";
+import ExperienceImg from "../../assets/images/common/holiday.jpg";
 
 const Experience: React.FC = () => {
   const features = [

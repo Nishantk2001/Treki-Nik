@@ -154,13 +154,23 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 16px 5px;
-  min-width: 250px;
+  min-width: 280px;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   transform: translateX(-50%) translateY(-10px);
   transition: all 0.3s ease;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   margin-top: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dropdownMenu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .dropdownOpen {
@@ -271,6 +281,14 @@
   transition: transform 0.3s ease;
   overflow-y: auto;
   border-left: 1px solid rgba(255, 255, 255, 0.1);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobileMenu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .mobileMenuOpen {
@@ -347,7 +365,16 @@
 
 .mobileDropdownOpen {
   max-height: 400px;
+  overflow-y: auto;
   padding: 10px 30px 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobileDropdownOpen::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .mobileDropdownItem {

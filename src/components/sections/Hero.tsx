@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ChevronDown,
@@ -10,9 +11,9 @@ import {
   Mountain,
 } from "lucide-react";
 import styles from "./Hero.module.css";
-import Img3 from "../../assets/images/img3.jpg";
-import Img2 from "../../assets/images/img2.jpg";
-import Img1 from "../../assets/images/img1.jpg";
+import Img3 from "../../assets/images/common/img3.jpg";
+import Img2 from "../../assets/images/common/img2.jpg";
+import Img1 from "../../assets/images/common/img1.jpg";
 
 const Hero: React.FC = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -57,10 +58,10 @@ const Hero: React.FC = () => {
               <br />
               Touches the Sky.
             </h1>
-            <button className={styles.ctaButton}>
+            <Link to="/contact" className={styles.ctaButton}>
               <span>GET STARTED</span>
               <ArrowRight size={20} />
-            </button>
+            </Link>
           </div>
 
           {/* Bottom Info Cards */}

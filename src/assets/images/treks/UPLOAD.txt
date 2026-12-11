@@ -1,0 +1,13 @@
+Upload trek photos into the matching folder.
+
+Naming:
+  1  = hero / card image
+  2  = gallery
+  3  = gallery
+
+Example for Triund:
+  treks/triund/1.jpeg
+  treks/triund/2.jpeg
+  treks/triund/3.jpeg
+
+Keep the same filename + extension, or update imports in src/data/treks.ts.

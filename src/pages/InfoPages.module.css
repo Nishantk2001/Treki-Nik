@@ -1,0 +1,110 @@
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: "Poppins", sans-serif;
+}
+
+.kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.body {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5.5rem;
+}
+
+.block {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.block h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.block p,
+.block li {
+  color: #334155;
+  line-height: 1.7;
+}
+
+.jobs {
+  display: grid;
+  gap: 1rem;
+}
+
+.job {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+}
+
+.job a {
+  background: #142033;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.faqItem {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.7rem;
+  cursor: pointer;
+}
+
+.faqHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+.center {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 8rem 1.5rem;
+}
+
+.center a {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #142033;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 800px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}

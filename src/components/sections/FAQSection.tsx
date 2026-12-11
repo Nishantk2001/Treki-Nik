@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import styles from "./FAQSection.module.css";
 
@@ -69,7 +70,9 @@ const FAQSection: React.FC = () => {
               commodo ligula eget dolor. Aenean massa. Cum sociis natoque
               penatibus.
             </p>
-            <button className={styles.learnMoreButton}>LEARN MORE</button>
+            <Link to="/faq" className={styles.learnMoreButton}>
+              LEARN MORE
+            </Link>
           </div>
         </div>
 

@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import styles from "./Navbar.module.css";
-import Logo from "../../assets/images/trekinik.png";
+import Logo from "../../assets/images/brand/trekinik.png";
+import { treks } from "../../data/treks";
 
 const Navbar: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -49,12 +50,11 @@ const Navbar: React.FC = () => {
   };
 
   const trekOptions = [
-    { name: "Mountain Treks", path: "/treks/mountain" },
-    { name: "Forest Trails", path: "/treks/forest" },
-    { name: "Desert Adventures", path: "/treks/desert" },
-    { name: "Coastal Walks", path: "/treks/coastal" },
-    { name: "Winter Expeditions", path: "/treks/winter" },
-    { name: "Day Hikes", path: "/treks/day-hikes" },
+    { name: "All Himachal Treks", path: "/treks" },
+    ...treks.map((trek) => ({
+      name: trek.name,
+      path: `/treks/${trek.slug}`,
+    })),
   ];
 
   return (
@@ -107,6 +107,9 @@ const Navbar: React.FC = () => {
 
           <Link to="/about" className={styles.navLink}>
             About
+          </Link>
+          <Link to="/my-trek-story" className={styles.navLink}>
+            My Trek Story
           </Link>
           <Link to="/blogs" className={styles.navLink}>
             Blogs
@@ -187,6 +190,13 @@ const Navbar: React.FC = () => {
             onClick={closeMobileMenu}
           >
             About
+          </Link>
+          <Link
+            to="/my-trek-story"
+            className={styles.mobileNavLink}
+            onClick={closeMobileMenu}
+          >
+            My Trek Story
           </Link>
           <Link
             to="/blogs"

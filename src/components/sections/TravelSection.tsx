@@ -1,9 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Camera } from "lucide-react";
 import styles from "./TravelSection.module.css";
-import Ladakh from "../../assets/images/ladakh.jpg";
-import Rosevalley from "../../assets/images/rosevalley.jpg";
-import Triund from "../../assets/images/Holiday.jpg";
+import Ladakh from "../../assets/images/common/ladakh.jpg";
+import Rosevalley from "../../assets/images/common/rosevalley.jpg";
+import Triund from "../../assets/images/common/holiday.jpg";
 
 const TravelSection: React.FC = () => {
   return (
@@ -29,8 +30,12 @@ const TravelSection: React.FC = () => {
               on journeys that transform and inspire.
             </p>
             <div className={styles.buttonGroup}>
-              <button className={styles.primaryButton}>ABOUT US</button>
-              <button className={styles.secondaryButton}>EXPLORE TRIPS</button>
+              <Link to="/about" className={styles.primaryButton}>
+                ABOUT US
+              </Link>
+              <Link to="/treks" className={styles.secondaryButton}>
+                EXPLORE TRIPS
+              </Link>
             </div>
           </div>
 

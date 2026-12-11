@@ -51,6 +51,9 @@
   background: white;
   color: #1a1a1a;
   border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
   padding: 1rem 2.5rem;
   border-radius: 50px;
   font-size: 0.9rem;

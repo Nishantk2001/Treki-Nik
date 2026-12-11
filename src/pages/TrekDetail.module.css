@@ -1,0 +1,284 @@
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: "Poppins", sans-serif;
+}
+
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: #fff;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 18, 32, 0.15), rgba(8, 18, 32, 0.9));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8rem 2rem 3rem;
+  width: 100%;
+}
+
+.back {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.heroContent h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  letter-spacing: -0.04em;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 36rem;
+}
+
+.stats {
+  max-width: 1400px;
+  margin: -2.2rem auto 0;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8rem;
+}
+
+.stat {
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.1rem 1rem;
+  box-shadow: 0 16px 40px rgba(20, 32, 51, 0.1);
+}
+
+.stat span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 0.3rem;
+}
+
+.stat strong {
+  font-size: 1.05rem;
+}
+
+.layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.mainShot {
+  min-height: 320px;
+  grid-row: span 2;
+}
+
+.sideShot {
+  min-height: 155px;
+}
+
+.body h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.8rem;
+}
+
+.body p {
+  line-height: 1.75;
+  color: #334155;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.highlight {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.day {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+}
+
+.dayHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+.day p {
+  margin: 0.7rem 0 0;
+}
+
+.book {
+  background: #142033;
+  color: #fff;
+  border-radius: 24px;
+  padding: 1.6rem;
+  position: sticky;
+  top: 110px;
+}
+
+.book h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.book a {
+  display: inline-block;
+  margin-top: 1.1rem;
+  background: #5eead4;
+  color: #042f2e;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+}
+
+.related {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.related a {
+  display: block;
+  position: relative;
+  min-height: 240px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+
+.related img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.related span {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 240px;
+  padding: 1.2rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.missing {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding-top: 8rem;
+}
+
+@media (max-width: 980px) {
+  .stats,
+  .layout,
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .book {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 72vh;
+  }
+
+  .heroContent,
+  .stats,
+  .layout,
+  .related {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .heroContent h1 {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .mainShot,
+  .sideShot {
+    min-height: 200px;
+    grid-row: auto;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-top: -1.4rem;
+  }
+}
